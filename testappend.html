@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery.js"></script>
+</head>
+<body>
+    <input type="text" id="name">
+    <input type="text" id="gender">
+    <input type="text" id="date">
+    <input type="text" id="address">
+    <button id="btn">result</button>
+     <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Date</th>
+            <th>Address</th>
+            <th>Action</th>
+        </tr>
+        <tbody id="body">
+            <!-- <tr>
+                <td>vti</td>
+                <td>male</td>
+                <td>22-33-44</td>
+                <td>kampot</td>
+            </tr> -->
+        </tbody>
+     </table>
+</body>
+<script>
+    $(document).ready(function(){
+           let name=$("#name")
+            let gender=$("#gender")
+            let date=$("#date")
+            let address=$("#address") 
+        $("#btn").click(function(){
+         
+            let n="";
+            if( name.val()=="" && gender.val()=="" && date.val()=="" && address.val()==""){
+                alert("please fill in the blank")
+               name.focus() 
+                 
+            }
+           else{
+           n= 
+            `
+            <tr>
+                <td>${name.val()}</td>
+                <td>${gender.val()}</td>
+                <td>${date.val()}</td>
+                <td>${address.val()}</td>
+                <td>
+                    <button class="edit">edit</button>
+                     <button class="delete">delete</button>
+                </td>
+
+            </tr>
+            
+            `
+            $("#body").append(n);
+            name.val("")
+            gender.val("")
+            date.val("")
+            address.val("")
+            name.focus();
+            }
+          
+        })
+  
+  
+  $(document).on("click",".delete",function(){
+   let confirmDelete=confirm("Are you sure you want to delete this row?");
+   if(confirmDelete){
+    $(this).closest('tr').remove();
+   }
+
+})
+$(document).on("click",".edit",function(){
+   let edit=$(this).closest('tr');
+   let names=edit.find('td:eq(0)').text();
+   let gen=edit.find('td:eq(1)').text();
+   let dob=edit.find('td:eq(2)').text();
+   let add=edit.find('td:eq(3)').text()
+   name.val(names);
+   gender.val(gen);
+   date.val(dob);
+   address.val(add);
+   edit.remove();
+})
+    })
+
+
+    
+</script>
+</html>
